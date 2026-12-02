@@ -6,6 +6,6 @@ class Solution:
             if i == 1:
                 curr += 1
             else:
-                total = max(total,curr)
+                total = max(total, curr)
                 curr = 0
-        return max(total,curr)
+        return max(total, curr)

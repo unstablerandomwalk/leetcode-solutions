@@ -3,18 +3,7 @@ class Solution:
         if len(s) != len(t):
             return False
         d = {}
-        for i in range(len(s)):
-            if s[i] in d:
-                d[s[i]] += 1
-            else:
-                d[s[i]] = 1
-        for i in range(len(t)):
-            if t[i] in d:
-                d[t[i]] -= 1
-            else:
-                d[t[i]] = -1
-        
-        for i in d:
-            if d[i] != 0:
-                return False
-        return True
+        for a, b in zip(s, t):
+            d[a] = d.get(a, 0) + 1
+            d[b] = d.get(b, 0) - 1
+        return all(v == 0 for v in d.values())

@@ -1,4 +1,10 @@
 class Solution:
     def lengthOfLastWord(self, s: str) -> int:
-        words = s.split()
-        return len(words[-1])
+        i = len(s) - 1
+        while s[i] == " ":
+            i-=1
+        length = 0
+        while s[i] != " " and i>=0:
+            i-=1
+            length+=1
+        return length

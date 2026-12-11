@@ -5,7 +5,7 @@ class Solution:
         y = 0
         while y == 0 and length < min_length:
             for i in range(len(strs)-1):
-                if strs[i][:length+1] != strs[i+1][:length+1]:
+                if strs[i][length] != strs[i+1][length]:
                     y = 1
                     break
             else:

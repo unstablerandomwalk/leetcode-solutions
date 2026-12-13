@@ -1,4 +1,13 @@
 class Solution:
     def sortedSquares(self, nums: list[int]) -> list[int]:
-        squares = [x**2 for x in nums]
-        return sorted(squares)
+        n = len(nums)
+        res = [0] * n
+        l,r = 0,n-1
+        for i in range(n-1, -1, -1):
+            if abs(nums[l]) > abs(nums[r]):
+                res[i] = nums[l] * nums[l]
+                l+=1
+            else:
+                res[i] = nums[r] * nums[r]
+                r-=1
+        return res

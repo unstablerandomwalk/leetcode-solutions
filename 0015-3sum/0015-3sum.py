@@ -2,17 +2,25 @@ class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
         res = []
-        used = set()
+        prev = None
         for i in range(len(nums)):
-            if nums[i] not in used:
-                x = nums[i]
-                inner_used = set()
-                h = {}
-                for j in range(i+1, len(nums)):
-                    if - (x+nums[j]) in h and nums[j] not in inner_used:
-                        res.append([x,-(x+nums[j]), nums[j]])
-                        inner_used.add(nums[j])
+            x = nums[i]
+            if x == prev:
+                continue
+            elif x > 0:
+                break
+            else:
+                l,r = i+1, len(nums)-1
+                while l<r:
+                    s = x + nums[l] + nums[r]
+                    if s == 0:
+                        res.append([x,nums[l], nums[r]])
+                        while l < r and nums[l] == nums[l+1]:
+                            l+=1
+                        l+=1
+                    elif s < 0:
+                        l += 1
                     else:
-                        h[nums[j]] = j
-                used.add(x)
+                        r-=1
+            prev = x
         return res

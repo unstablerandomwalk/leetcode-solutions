@@ -17,7 +17,7 @@ class Solution:
                         best = s
                     if s > target:
                         r-=1
-                    elif s < target:
+                    else:
                         l += 1
             prev = x
         return best

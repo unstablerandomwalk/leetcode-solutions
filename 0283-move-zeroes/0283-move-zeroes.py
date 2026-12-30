@@ -6,5 +6,5 @@ class Solution:
         currIndex = 0
         for i in range(len(nums)):
             if nums[i] != 0:
-                nums[currIndex], nums[i] = nums[i], nums[currIndex]
+                nums[i], nums[currIndex] = nums[currIndex], nums[i]
                 currIndex += 1

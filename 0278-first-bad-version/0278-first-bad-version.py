@@ -3,12 +3,12 @@
 
 class Solution:
     def firstBadVersion(self, n: int) -> int:
-        lo = 1
-        hi = n
-        while lo<hi:
-            mid = (hi + lo) // 2
-            if isBadVersion(mid):
-                hi = mid 
+        a = 1
+        b = n
+        while a < b:
+            c = (a + b) // 2
+            if isBadVersion(c):
+                b = c
             else:
-                lo = mid + 1
-        return lo
+                a = c + 1
+        return a
